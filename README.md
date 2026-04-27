@@ -111,7 +111,6 @@ Notebook configuration uses widgets so the same notebook works in any workspace:
      --json='{"embed_credentials": false}'
    ```
    For at-scale remediation across many dashboards, wrap that in a loop driven by the Delta table's risky list.
-4. **Consider a preventive control too.** Workspace admins can request that the embedded-credentials option be disabled at the workspace level by Databricks support — that removes the foot-gun entirely. Belt-and-suspenders alongside this detective control.
 
 ## Caveats
 
@@ -122,7 +121,7 @@ Notebook configuration uses widgets so the same notebook works in any workspace:
 
 ## Why this matters (the HIPAA framing)
 
-§ 164.514(d)(2) requires covered entities to identify which workforce members need PHI access, define the categories of PHI each role can see, and **make reasonable efforts to limit access accordingly**. A dashboard with `embed_credentials=true` grants the owner's PHI scope to every viewer, which directly violates that limit. The detective control in this repo + a remediation workflow + the optional preventive control (disable at workspace level) form a complete answer.
+§ 164.514(d)(2) requires covered entities to identify which workforce members need PHI access, define the categories of PHI each role can see, and **make reasonable efforts to limit access accordingly**. A dashboard with `embed_credentials=true` grants the owner's PHI scope to every viewer, which directly violates that limit. The detective control in this repo + a remediation workflow give you visibility and a path to fix.
 
 For non-healthcare workloads, the same control maps to PCI-DSS least-privilege requirements, SOX role-based access, and any internal data-classification policy that depends on per-user authorization.
 

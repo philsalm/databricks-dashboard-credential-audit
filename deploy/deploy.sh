@@ -99,6 +99,4 @@ Next steps:
   2. Add notification destinations (Slack, email, PagerDuty) to the alert via the UI
      or alerts-v2 API. Alerts created without subscriptions will trigger but won't
      notify anyone.
-  3. Optional: configure your workspace to disable the embedded-credentials option
-     entirely. Contact your Databricks account team.
 EOF

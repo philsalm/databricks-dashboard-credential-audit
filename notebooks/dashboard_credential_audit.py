@@ -248,5 +248,4 @@ print(f"Appended {df.count()} rows to {FULL_TABLE}")
 # MAGIC
 # MAGIC 1. **Schedule** this notebook as a Databricks Job, daily.
 # MAGIC 2. **Alert** with a SQL Alert on the trend query: notify when `risky_dashboards > 0` in the latest scan.
-# MAGIC 3. **Remediate** by republishing offending dashboards with `embed_credentials=false` (the dashboard's owner does this from the UI, or via `w.lakeview.publish(dashboard_id, embed_credentials=False)`). For at-scale remediation, Databricks can supply a bulk-republish reference script.
-# MAGIC 4. **Prevent** by requesting that the embedded-credentials option be disabled at the workspace level — talk to your Databricks account team.
+# MAGIC 3. **Remediate** by republishing offending dashboards with `embed_credentials=false` (the dashboard's owner does this from the UI, or via `w.lakeview.publish(dashboard_id, embed_credentials=False)`). For at-scale remediation, wrap that call in a loop driven by the Delta table's risky list.
