@@ -1,0 +1,16 @@
+{
+  "display_name": "Risky dashboards detected (embedded credentials)",
+  "warehouse_id": "REPLACE_WITH_WAREHOUSE_ID",
+  "query_text": "SELECT COALESCE(SUM(CASE WHEN embed_credentials = true THEN 1 ELSE 0 END), 0) AS risky_count FROM REPLACE_CATALOG.REPLACE_SCHEMA.dashboard_credential_audit WHERE scan_time = (SELECT MAX(scan_time) FROM REPLACE_CATALOG.REPLACE_SCHEMA.dashboard_credential_audit)",
+  "evaluation": {
+    "source": {"name": "risky_count", "display": "risky_count"},
+    "comparison_operator": "GREATER_THAN",
+    "threshold": {"value": {"double_value": 0}},
+    "empty_result_state": "OK"
+  },
+  "schedule": {
+    "quartz_cron_schedule": "0 0 13 * * ?",
+    "timezone_id": "America/Los_Angeles"
+  },
+  "parent_path": "/Users/REPLACE_USER_EMAIL"
+}
